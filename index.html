@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Azizbek Math — Maktab matematikasi (5–11)</title>
+<meta name="description" content="Azizbek Math — Maktab matematikasi 5-11 sinflar. Har bir sinf va mavzu bitta faylda, interaktiv." />
+<style>
+:root{
+  --bg:#07102a; --panel:#0b1630;
+  --accent:#2f8cff; --muted:#9fb0d6; --card: rgba(255,255,255,0.03);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#041028);color:#e8f6ff;min-height:100vh}
+.header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6cc1ff);display:flex;align-items:center;justify-content:center;color:#04203a;font-weight:800}
+.title{font-weight:800;font-size:18px}
+.subtitle{color:var(--muted);font-size:13px}
+.container{max-width:1000px;margin:20px auto;padding:12px}
+.hero{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.panel{background:var(--panel);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 24px rgba(0,0,0,0.6);flex:1;min-width:280px}
+.side{width:280px;min-width:260px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:linear-gradient(180deg,var(--accent),#2876e6);color:#04203a;border:none;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:700}
+.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.search{display:flex;gap:8px;margin-top:12px}
+input[type=search]{flex:1;padding:9px;border-radius:9px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.content-area{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:18px}
+.sidebar{position:sticky;top:18px;height:fit-content}
+.section-card{background:var(--card);padding:12px;border-radius:10px;margin-bottom:12px}
+.nav-item{padding:8px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:700}
+.nav-item:hover{background:rgba(255,255,255,0.02);color:var(--accent)}
+.active{background:linear-gradient(90deg,rgba(47,140,255,0.06),rgba(108,193,255,0.02));color:var(--accent)}
+.topic-card{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;margin-bottom:12px}
+.topic-title{font-size:18px;font-weight:800}
+.topic-desc{color:var(--muted);margin-top:6px}
+.subtopic{margin-top:10px;padding:10px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.02)}
+.subtopic h4{margin:0;font-size:15px}
+.subtopic p{color:var(--muted);margin:6px 0 0 0;white-space:pre-line}
+.small{font-size:13px;color:var(--muted)}
+.footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width:900px){.content-area{grid-template-columns:1fr}.side{width:100%}}
+.code{background:#02102a;padding:8px;border-radius:6px;color:#bfe3ff;font-family:monospace;overflow:auto}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">AM</div>
+  <div>
+    <div class="title">Azizbek Math</div>
+    <div class="subtitle">Maktab matematikasi — 5–11 sinflar</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <div class="panel">
+      <h2>Salom! 👋</h2>
+      <p class="small">Quyidan sinfni tanlang — har bir sinf ichidagi mavzularga bosganingizda tushuntirish va misollar chiqadi.</p>
+
+      <div style="margin-top:10px">
+        <label class="small">Qidiruv (masalan: kvadrat, sinus):</label>
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="qidiruv..." />
+          <button class="btn secondary" onclick="doSearch()">Qidirish</button>
+        </div>
+      </div>
+
+      <div class="buttons" style="margin-top:14px;">
+        <button class="btn" onclick="openGrade('5')">5-sinf</button>
+        <button class="btn" onclick="openGrade('6')">6-sinf</button>
+        <button class="btn" onclick="openGrade('7')">7-sinf</button>
+        <button class="btn" onclick="openGrade('8')">8-sinf</button>
+        <button class="btn" onclick="openGrade('9')">9-sinf</button>
+        <button class="btn" onclick="openGrade('10')">10-sinf</button>
+        <button class="btn" onclick="openGrade('11')">11-sinf</button>
+      </div>
+
+      <div id="mainPanel" style="margin-top:16px"></div>
+    </div>
+
+    <aside class="side">
+      <div class="section-card sidebar" id="sideNav">
+        <div class="small" style="font-weight:800;color:var(--accent);margin-bottom:8px">Mavzular</div>
+        <div id="navList"></div>
+      </div>
+
+      <div class="section-card small">
+        <div style="font-weight:700;color:var(--accent);margin-bottom:6px">Muallif</div>
+        Azizbek Ro'ziboyev tomonidan yaratilgan o'quv platforma
+      </div>
+    </aside>
+  </div>
+
+  <div class="content-area" style="display:none" id="contentArea">
+    <nav class="sidebar">
+      <div class="section-card">
+        <div class="small" style="font-weight:800;color:var(--accent);margin-bottom:8px">Tanlangan sinf</div>
+        <div id="currentGrade" class="small"></div>
+      </div>
+      <div class="section-card">
+        <div class="small" style="font-weight:800;color:var(--accent);margin-bottom:8px">Barcha mavzular</div>
+        <div id="allTopics"></div>
+      </div>
+    </nav>
+
+    <main class="panel" id="contentPanel"></main>
+  </div>
+</div>
+
+<div class="footer">© 2025 Azizbek Math — Maktab matematikasi. Omad tilayman! 🎓</div>
+
+<!-- Templates -->
+<template id="topicTpl">
+  <article class="topic-card">
+    <div>
+      <div class="topic-title"></div>
+      <div class="topic-desc small"></div>
+    </div>
+    <div class="subtopics"></div>
+  </article>
+</template>
+
+<template id="subTpl">
+  <div class="subtopic">
+    <h4></h4>
+    <p></p>
+    <div class="extras" style="margin-top:8px"></div>
+  </div>
+</template>
+
+<script>
+const SCHOOL = {
+  "5": {
+    desc: "5-sinf: Sonlar, kasrlar, oddiy geometrik tushunchalar",
+    topics: [
+      {title:"Tabiiy sonlar va arifmetik amallar", text:"Qo'shish, ayirish, ko'paytirish va bo'lish. Misol: 12 + 7 = 19."},
+      {title:"Kasrlar va amallar", text:"Kasrlarni solishtirish, yig'ish va ayirish. Misol: 1/2 + 1/3 = 5/6."},
+      {title:"Oddiy geometriya", text:"To'g'ri chiziq, burchak, uchburchak tushunchalari."}
+    ]
+  },
+  "6": {
+    desc: "6-sinf: Sonlar, ifodalar, tenglamaga kirish",
+    topics: [
+      {title:"Butun sonlar va salbiy sonlar", text:"Manfiy va musbat sonlar bilan amallar; modul (|x|) tushunchasi."},
+      {title:"Ifodalar va soddalashtirish", text:"Algebraik ifodalarni oddiy soddalashtirish usullari."},
+      {title:"Tenglamaga kirish", text:"Oddiy tenglamalarni yechish: ax + b = c."}
+    ]
+  },
+  "7": {
+    desc: "7-sinf: Tenglamalar, proporsiya, foiz",
+    topics: [
+      {title:"Oddiy tenglamalar", text:"2x + 3 = 11 → x = 4. Tenglamalarni yechish qadamlar."},
+      {title:"Proporsiya va foiz", text:"a:b = c:d; foiz hisoblash asoslari."},
+      {title:"Amaliy masalalar", text:"Tezlik-masofa va vaqt masalalari: s = v * t."}
+    ]
+  },
+  "8": {
+    desc: "8-sinf: Kvadrat tenglamalar, funksiya kirish",
+    topics: [
+      {title:"Kvadrat tenglama", text:"ax²+bx+c=0. D=b²-4ac. x = (-b ± √D)/(2a)."},
+      {title:"Funksiya nima?", text:"f(x) — har bir x uchun yagona y qiymati. Misol: f(x)=2x+1."},
+      {title:"Grafik chizish", text:"Nuqtalarni hisoblash va ular orqali grafik chizish."}
+    ]
+  },
+  "9": {
+    desc: "9-sinf: Funksiyalar, trigonometrik kirish",
+    topics: [
+      {title:"Funksiya va monotoniya", text:"Funksiyaning o'sish/kamayish oraliqlari haqida oddiy tushunchalar."},
+      {title:"Trigonometrik funksiyalar", text:"sin, cos, tg va asosiy identitetlar: sin²x+cos²x=1."},
+      {title:"Kombinatorika kirish", text:"Oddiy kombinatsiyalar va tartiblar."}
+    ]
+  },
+  "10": {
+    desc: "10-sinf: Chiziqli tenglama sistemalari, polinomlar",
+    topics: [
+      {title:"Sistemalar yechimi", text:"Ikki noma'lumli tenglamalarni yechish (almashtirish, qo'shish)."},
+      {title:"Polinomlar", text:"Polinomni faktorlash va ildizlarni topish."},
+      {title:"Vektorlar asoslari", text:"Vektorlarni yig'ish va komponentlar."}
+    ]
+  },
+  "11": {
+    desc: "11-sinf: Analizga kirish, integral va hosila",
+    topics: [
+      {title:"Hosila", text:"f'(x)=lim_{h→0}[f(x+h)-f(x)]/h. f(x)=x² → f'(x)=2x."},
+      {title:"Integral", text:"∫x² dx = x³/3 + C. Integrallar maydon hisobida qo'llanadi."},
+      {title:"Qatorlar va limitlar", text:"Ketma-ketlik va qatorlar haqida boshlang'ich tushuncha."}
+    ]
+  }
+};
+
+const navList = document.getElementById('navList');
+const contentArea = document.getElementById('contentArea');
+const contentPanel = document.getElementById('contentPanel');
+const currentGrade = document.getElementById('currentGrade');
+const allTopics = document.getElementById('allTopics');
+const mainPanel = document.getElementById('mainPanel');
+
+function openGrade(grade){
+  contentArea.style.display='grid';
+  currentGrade.textContent = grade + "-sinf";
+  navList.innerHTML = '';
+  allTopics.innerHTML = '';
+  const data = SCHOOL[grade];
+  if(!data) return;
+  mainPanel.innerHTML = `<div class="topic-card"><div class="topic-title">${grade}-sinf</div><div class="topic-desc small">${data.desc}</div></div>`;
+  data.topics.forEach((t, i) => {
+    const item = document.createElement('div');
+    item.className = 'nav-item';
+    item.textContent = t.title;
+    item.onclick = ()=> openTopic(grade, i);
+    navList.appendChild(item);
+    const a = document.createElement('div'); a.className='nav-item small'; a.textContent = t.title;
+    a.onclick = ()=> openTopic(grade,i);
+    allTopics.appendChild(a);
+  });
+  openTopic(grade,0);
+}
+
+function openTopic(grade, index){
+  Array.from(navList.children).forEach(c=> c.classList.remove('active'));
+  if(navList.children[index]) navList.children[index].classList.add('active');
+  const topic = SCHOOL[grade].topics[index];
+  const tpl = document.getElementById('topicTpl').content.cloneNode(true);
+  tpl.querySelector('.topic-title').textContent = topic.title;
+  tpl.querySelector('.topic-desc').textContent = topic.text || '';
+  const sub = tpl.querySelector('.subtopics');
+  if(grade==='8' && topic.title.includes('Kvadrat')){
+    const ex = document.createElement('div'); ex.className='subtopic';
+    ex.innerHTML = `<h4>Masala misol</h4><p class="small">x² - 5x + 6 = 0 → D = 25 - 24 = 1 → x=(5±1)/2 → x=3 yoki x=2</p>`;
+    sub.appendChild(ex);
+  }
+  const note = document.createElement('div'); note.className='subtopic';
+  note.innerHTML = `<h4>Izoh</h4><p class="small">Bu mavzuni o'rganganingizdan so'ng bir nechta misollar yeching — amaliyot orqali eslab qolish osonroq.</p>`;
+  sub.appendChild(note);
+  contentPanel.innerHTML = '';
+  contentPanel.appendChild(tpl);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){ alert("Iltimos qidiruv so'zi kiriting"); return; }
+  const results=[];
+  for(const g in SCHOOL){
+    const s = SCHOOL[g];
+    s.topics.forEach(t=>{
+      if(t.title.toLowerCase().includes(q) || (t.text && t.text.toLowerCase().includes(q))){
+        results.push({grade:g, title:t.title, text:t.text});
+      }
+    });
+  }
+  if(results.length===0){ alert("Hech narsa topilmadi"); return; }
+  contentArea.style.display='grid';
+  currentGrade.textContent = 'Qidiruv natijalari';
+  allTopics.innerHTML=''; navList.innerHTML='';
+  contentPanel.innerHTML = '';
+  results.forEach(r=>{
+    const tpl=document.getElementById('topicTpl').content.cloneNode(true);
+    tpl.querySelector('.topic-title').textContent = `${r.grade}-sinf: ${r.title}`;
+    tpl.querySelector('.topic-desc').textContent = r.text;
+    contentPanel.appendChild(tpl);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('keydown',(e)=>{ if(e.key==='/' && document.activeElement.tagName!=='INPUT'){ e.preventDefault(); document.getElementById('searchInput').focus(); } });
+</script>
+</body>
+</html>
